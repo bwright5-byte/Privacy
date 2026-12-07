@@ -15,24 +15,42 @@ Please select one.
 [[Sign in]] or [[Create an Account]] 
 
 </tw-passagedata><tw-passagedata pid="2" name="Sign in" tags="" position="75,0" size="100,100">Welcome back! Please Verify your Email Address here.
+&lt;br&gt;
 
 Email: (input: bind $Email)
+&lt;br&gt;
 
+|error&gt;[]
 
-[[Continue]] </tw-passagedata><tw-passagedata pid="3" name="Create an Account" tags="" position="250,0" size="100,100">Hi New User! 👋
+(link-repeat: &quot;Continue&quot;)[
+	(if: $Email is &quot;&quot;)[
+		(replace: ?error)[
+			(text-colour: red)[Error: You cannot continue until you enter all required information.]
+		]
+	]
+	(else:)[
+		(goto: &quot;Continue&quot;)
+	]
+]
+
+(live: 0.2s)[
+	(if: $Email is not &quot;&quot;)[
+		(replace: ?error)[]
+	]
+]</tw-passagedata><tw-passagedata pid="3" name="Create an Account" tags="" position="250,0" size="100,100">Hi New User! 👋
 
 Before creating an account. please take a moment to read over our brand new Privacy Policy.
 
 [[Read the Policy]] 
-</tw-passagedata><tw-passagedata pid="4" name="Deny" tags="" position="500,400" size="100,100">You can&#39;t use the app without accept our brand new privacy policy.
+</tw-passagedata><tw-passagedata pid="4" name="Deny" tags="" position="500,400" size="100,100">You can&#39;t use the app without accepting our brand new privacy policy.
 
 [[Accept]]  or  [[Delete KitKot]] 
 
-</tw-passagedata><tw-passagedata pid="5" name="Accept" tags="" position="250,400" size="100,100">Thank you for allowing us to take all of your data. We promise to use it maliscously. Happy Scrolling!</tw-passagedata><tw-passagedata pid="6" name="Continue" tags="" position="75,275" size="100,100">WELCOME BACK!
+</tw-passagedata><tw-passagedata pid="5" name="Accept" tags="" position="250,400" size="100,100">Thank you for allowing us to take all of your data. We promise to use it maliciously. Enjoy KitKot!</tw-passagedata><tw-passagedata pid="6" name="Continue" tags="" position="75,275" size="100,100">WELCOME BACK!
 We have a new Privacy Policy, please read it. 
 
 
-[[Read the Policy]] </tw-passagedata><tw-passagedata pid="7" name="Read the Policy" tags="" position="375,200" size="100,100">[[Scroll to the bottom and Accept immediately]] 
+[[Read the Policy]] </tw-passagedata><tw-passagedata pid="7" name="Read the Policy" tags="" position="375,200" size="100,100">[[Scroll to the Bottom and Accept Immediately]] 
 
 &lt;div style=&quot;display:flex; justify-content:center; margin-top:100px;&quot;&gt;
 
@@ -118,30 +136,55 @@ Thank you for choosing KitKot. Your data has been very important to us.
 
 
 
-[[Accept]]
+[[Accept-&gt;Scroll to the Bottom and Accept Immediately]]
 [[Deny]] 
 
 
 
-&lt;/script&gt;</tw-passagedata><tw-passagedata pid="8" name="Scroll to the bottom and Accept immediately" tags="" position="425,0" size="100,100">SIGN IN
+&lt;/script&gt;</tw-passagedata><tw-passagedata pid="8" name="Delete KitKot" tags="" position="625,200" size="100,100">We&#39;re sad to see you go :(
+&lt;br&gt;
 
+(live: 5s)[
+	(goto: &quot;Welcome to KitKot&quot;)
+]</tw-passagedata><tw-passagedata pid="9" name="Input Information" tags="" position="725,0" size="100,100">SIGN UP
+&lt;br&gt;
 What is your name?
-
+&lt;br&gt;
 First: (input: bind $first)
 Last: (input: bind $Last)
-
-
+&lt;br&gt;
+&lt;br&gt;
 What is your email address?
-
-Email: (input:bind $Email)
-
-
-Create a Password 
-
+&lt;br&gt;
+Email: (input: bind $Email)
+&lt;br&gt;
+&lt;br&gt;
+Create a Password
+&lt;br&gt;
 Password: (input: bind $Password)
+&lt;br&gt;
 
+|error&gt;[]
 
-[[Done-&gt;Accept]]</tw-passagedata><tw-passagedata pid="9" name="Delete KitKot" tags="" position="625,200" size="100,100">We&#39;re sad to see you go :(</tw-passagedata></tw-storydata>
+(link-repeat: &quot;Done&quot;)[
+    (if: $first is &quot;&quot; or $Last is &quot;&quot; or $Email is &quot;&quot; or $Password is &quot;&quot;)[
+        (replace: ?error)[
+            &lt;br&gt;
+            (text-colour: red)[Error: You cannot continue until you enter all required information.]
+        ]
+    ]
+    (else:)[
+        (goto: &quot;Accept&quot;)
+    ]
+]
+
+(live: 0.2s)[
+    (if: $first is not &quot;&quot; and $Last is not &quot;&quot; and $Email is not &quot;&quot; and $Password is not &quot;&quot;)[
+        (replace: ?error)[]
+    ]
+]</tw-passagedata><tw-passagedata pid="10" name="Scroll to the Bottom and Accept Immediately" tags="" position="500,0" size="100,100">Due to our new privacy policy, it is required that you input your information again. Please click the blue button below.
+
+[[Input Information]] </tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim
